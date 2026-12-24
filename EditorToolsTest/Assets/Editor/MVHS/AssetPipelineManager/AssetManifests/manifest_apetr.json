@@ -1,0 +1,20 @@
+{
+    "exportedBy": "apetr",
+    "exportDate": "2026-12-24T12:23:07",
+    "folders": [
+        {
+            "folderPath": "Assets/Project/Art/Sprites/",
+            "files": [
+                "Assets/Project/Art/Sprites/gear.png"
+            ]
+        },
+        {
+            "folderPath": "Assets/Project/Libraries/FakeLib/",
+            "files": [
+                "Assets/Project/Libraries/FakeLib/dark_scout_mixed.ogg",
+                "Assets/Project/Libraries/FakeLib/download2-best-download (1).gif",
+                "Assets/Project/Libraries/FakeLib/frame-1.png"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+  "libraries": [
+    {
+      "name": "fakelib",
+      "source": "https://opengameart.org/content/dark-scout",
+      "version": "1.0",
+      "purpose": "testing"
+    }
+  ]
+}
