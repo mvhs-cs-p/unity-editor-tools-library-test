@@ -256,6 +256,14 @@ namespace MVHS
         private void RunProjectScan()
         {
             ScanResults results = DependencyScanner.Scan("Assets/Project", _validatorRules);
+
+            if (!results.HasScanned)
+            {
+                _scanStatus = StepStatus.Fail;
+                _scanMessage = $"✗ Unable to scan project files. Ensure you are using project directory created from Project Directory Creator";
+                return;
+            }
+
             if (results.failCount > 0)
             {
                 _scanStatus = StepStatus.Fail;

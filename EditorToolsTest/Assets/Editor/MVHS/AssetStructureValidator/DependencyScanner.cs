@@ -97,26 +97,37 @@ namespace MVHS
 
         public static ScanResults Scan(String rootFolder, ValidatorRules validatorRules)
         {
-            // Get all asset paths under the root folder, excluding Dev
-            string[] allAssetGuids = AssetDatabase.FindAssets("", new[] { rootFolder });
-
+            string[] allAssetGuids = null;
             HashSet<string> allPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (string guid in allAssetGuids)
+            if (!string.IsNullOrEmpty(rootFolder) && AssetDatabase.IsValidFolder(rootFolder))
             {
-                string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                // Get all asset paths under the root folder, excluding Dev 
+                allAssetGuids = AssetDatabase.FindAssets("", new[] { rootFolder });
+            }
+            else
+            {
+                Debug.LogError($"[AssetValidator] Root folder 'Assets/Project' was not found. Run Project Directory Creator.");
+            }
 
-                if (assetPath.Contains("Assets/Project/Dev/", StringComparison.OrdinalIgnoreCase))
-                    continue; // skip Dev assets as direct scan targets
-
-                allPaths.Add(assetPath);
-
-                // Dependencies of non-Dev assets are always included, even if they're in Dev
-                string[] dependencies = AssetDatabase.GetDependencies(assetPath, recursive: true);
-                foreach (string dep in dependencies)
+            if (allAssetGuids != null)
+            {
+                foreach (string guid in allAssetGuids)
                 {
-                    if (dep.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
-                        allPaths.Add(dep); // no Dev skip here
+                    string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+
+                    if (assetPath.Contains("Assets/Project/Dev/", StringComparison.OrdinalIgnoreCase))
+                        continue; // skip Dev assets as direct scan targets
+
+                    allPaths.Add(assetPath);
+
+                    // Dependencies of non-Dev assets are always included, even if they're in Dev
+                    string[] dependencies = AssetDatabase.GetDependencies(assetPath, recursive: true);
+                    foreach (string dep in dependencies)
+                    {
+                        if (dep.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
+                            allPaths.Add(dep); // no Dev skip here
+                    }
                 }
             }
 
