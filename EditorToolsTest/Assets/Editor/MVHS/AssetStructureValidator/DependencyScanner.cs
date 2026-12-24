@@ -31,13 +31,14 @@ namespace MVHS
         public int passCount;
         public int failCount;
         public int noRuleCount;
+        public int excludedCount;
         public List<DependencyResult> dependencyResults = new List<DependencyResult>();
 
         public bool HasScanned
         {
             get
             {
-                return passCount > 0 || failCount > 0 || noRuleCount > 0 || dependencyResults.Count > 0;
+                return passCount > 0 || failCount > 0 || noRuleCount > 0 || excludedCount > 0 || dependencyResults.Count > 0;
             }
         }
 
@@ -46,6 +47,7 @@ namespace MVHS
             passCount = 0;
             failCount = 0;
             noRuleCount = 0;
+            excludedCount = 0;
             dependencyResults.Clear();
         }
     }
@@ -162,6 +164,14 @@ namespace MVHS
                 if (AssetDatabase.IsValidFolder(assetPath))
                     continue;
 
+                // Skip assets in excluded folders (third-party libraries keep their own layout).
+                // This also covers libraries pulled in as dependencies of the student's own assets.
+                if (AssetPipelineConfig.IsValidatorExcluded(assetPath))
+                {
+                    results.excludedCount++;
+                    continue;
+                }
+
                 string requiredFolder = "";
                 ValidateResult validateResult = validatorRules.Validate(assetPath);
                 if (validateResult == ValidateResult.Pass)
@@ -197,7 +207,7 @@ namespace MVHS
             // Sort: failures first
             results.dependencyResults.Sort((a, b) => b.status.CompareTo(a.status));
 
-            Debug.Log($"[AssetValidator] Scan Complete {projectAssetPaths.Count} dependencies, {results.failCount} violation(s).");
+            Debug.Log($"[AssetValidator] Scan Complete {projectAssetPaths.Count} dependencies, {results.failCount} violation(s), {results.excludedCount} skipped (excluded folders).");
 
             return results;
         }
