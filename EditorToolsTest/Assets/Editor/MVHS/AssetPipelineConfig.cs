@@ -45,15 +45,25 @@ namespace MVHS
 
         public static string[] binaryExtensions =
         {
-            ".png", ".jpg", ".jpeg", ".tga", ".psd", ".bmp", ".exr", ".hdr",
-            ".tiff", ".tif", ".ttf", ".otf",
-            ".wav", ".mp3",
-            ".ogg", ".aiff", ".aif",
+            // Textures
+            ".png", ".jpg", ".jpeg", ".tga", ".psd", ".bmp", ".exr", ".hdr", ".tiff", ".tif",
+
+            // Audio
+            ".wav", ".mp3", ".ogg", ".aiff", ".aif", ".flac", ".m4a", ".wma",
+
+            // 3D Models
             ".fbx", ".obj", ".blend", ".dae", ".3ds",
+
+            // Fonts
             ".ttf", ".otf",
-            ".mp4", ".mov", ".avi", ".webm"
+
+            // Video
+            ".mp4", ".mov", ".avi", ".webm", ".m4v", ".wmv", ".mpg", ".mpeg",
+
+            // Other
+            ".gif", ".webp", ".psb", ".dds", ".glb", ".ma", ".mb", ".max", ".c4d"
         };
-        
+
         public static string GetManifestFolderAssetPath()
         {
             return "Assets/Editor/MVHS/AssetPipelineManager/AssetManifests";
