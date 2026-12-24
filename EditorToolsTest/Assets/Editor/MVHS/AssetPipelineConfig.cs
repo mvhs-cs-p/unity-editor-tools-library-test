@@ -13,6 +13,10 @@ namespace MVHS
 
     public static class AssetPipelineConfig
     {
+        public const string LibrariesFolder = "Assets/Project/Libraries";
+        public const string LibraryRegistryFileName = "library.json";
+        public const string LibraryRegistryPath = LibrariesFolder + "/" + LibraryRegistryFileName;
+
 
         public static AssetPackageURLCheckMode assetPackageURLCheckMode = AssetPackageURLCheckMode.GoogleDrive;
 
@@ -20,7 +24,7 @@ namespace MVHS
         {
             "Assets/Project/",
 
-            "Assets/Project/Libraries/",
+            LibrariesFolder + "/",
 
             "Assets/Project/Art/",
             "Assets/Project/Art/Animations/",
@@ -65,6 +69,37 @@ namespace MVHS
             // Other
             ".gif", ".webp", ".psb", ".dds", ".glb", ".ma", ".mb", ".max", ".c4d"
         };
+
+        // Folders the Asset Structure Validator skips. Third-party libraries keep their own
+        // internal layout, so their files are not held to the MVHS folder rules.
+        // Do not modify without asking Mr. Petrek!!!
+        public static string[] validatorExcludedFolders =
+        {
+            LibrariesFolder + "/"
+        };
+
+        /// <summary>
+        /// True if the asset lives in a folder the validator should skip.
+        /// These sould be the folders listed in validatorExcludedFolders
+        /// </summary>
+        public static bool IsValidatorExcluded(string assetPath)
+        {
+            if (string.IsNullOrEmpty(assetPath))
+            {
+                return false;
+            }
+
+            string normalizedPath = assetPath.Replace('\\', '/');
+            foreach (string folder in validatorExcludedFolders)
+            {
+                if (normalizedPath.StartsWith(folder, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
 
         public static string GetManifestFolderAssetPath()
         {
