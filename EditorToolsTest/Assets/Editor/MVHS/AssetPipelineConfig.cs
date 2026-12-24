@@ -20,8 +20,6 @@ namespace MVHS
         {
             "Assets/Project/",
 
-            "Assets/Project/Libraries/",
-
             "Assets/Project/Art/",
             "Assets/Project/Art/Animations/",
             "Assets/Project/Art/Animators/",
